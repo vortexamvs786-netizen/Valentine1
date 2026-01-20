@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Cinematic Valentine 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:#ff5fa2;color:#fff;overflow-x:hidden;}
+.lockscreen{position:fixed;inset:0;background:linear-gradient(135deg,#ff4d8d,#ff9a9e);display:flex;align-items:center;justify-content:center;z-index:9999;text-align:center;padding:30px;}
+.lock-card{background:rgba(255,255,255,0.2);backdrop-filter:blur(12px);border-radius:25px;padding:40px;max-width:500px;box-shadow:0 20px 50px rgba(0,0,0,0.3);}
+.name-glow{font-family:'Pacifico',cursive;font-size:clamp(3rem,7vw,5rem);background:linear-gradient(90deg,#fff,#ffd1e8,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 3s ease-in-out infinite;cursor:pointer;}
+@keyframes glow{0%{text-shadow:0 0 10px rgba(255,255,255,0.4);}50%{text-shadow:0 0 30px rgba(255,200,220,0.9);}100%{text-shadow:0 0 10px rgba(255,255,255,0.4);}}
+header{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff2 0%,transparent 80%);opacity:0.3;animation:pulse 3s infinite alternate;}
+@keyframes pulse{0%{transform:scale(1);}100%{transform:scale(1.2);}}
+section{padding:80px 20px;max-width:1200px;margin:auto;opacity:0;transform:translateY(50px);transition:all 1s ease;}
+section.visible{opacity:1;transform:translateY(0);}
+.card{background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:20px;padding:30px;margin-bottom:40px;box-shadow:0 10px 30px rgba(0,0,0,0.2);transition:transform 1s;}
+.card:hover{transform:scale(1.02);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.reason{background:rgba(255,255,255,0.2);padding:20px;border-radius:15px;text-align:center;transition:transform 0.3s;}
+.reason:hover{transform:translateY(-6px) scale(1.02);}
+.countdown{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.time{background:rgba(255,255,255,0.25);border-radius:15px;padding:20px 25px;min-width:120px;text-align:center;}
+.time span{font-size:2.2rem;font-weight:700;display:block;}
+.btn{display:inline-block;margin-top:25px;padding:14px 28px;background:#fff;color:#ff4d8d;border-radius:50px;font-weight:600;text-decoration:none;transition:transform 0.25s,box-shadow 0.25s;}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,0.25);}
+footer{text-align:center;padding:40px 20px;opacity:0.9;}
+.minigame{background:rgba(255,255,255,0.2);padding:30px;border-radius:20px;margin-bottom:40px;text-align:center;}
+#clickerButton{padding:15px 30px;font-size:1.5rem;border-radius:50px;background:#fff;color:#ff4d8d;cursor:pointer;transition:transform 0.2s;}
+#clickerButton:hover{transform:scale(1.1);}
+#memoryGame{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;}
+.memoryCard{width:80px;height:80px;background:#fff;border-radius:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:2rem;}
+#typingGame input,#guessGame input{font-size:1.5rem;padding:10px;border-radius:15px;border:none;margin-top:10px;}
+.confetti{position:fixed;width:10px;height:10px;pointer-events:none;opacity:0.8;border-radius:50%;}
+</style>
+</head>
+<body>
+<div class="lockscreen" id="lock"><div class="lock-card"><h2 style="font-family:Pacifico,cursive;font-size:2.5rem;">Welcome 💗</h2><p style="margin:20px 0;">Only Avantika can unlock this website.</p><div class="name-glow" onclick="unlock()">Avantika</div><p style="margin-top:20px;opacity:0.9;">Tap your name to continue ✨</p></div></div>
+<header><div><h1>Happy Valentine’s Day</h1><div class="name-glow">Avantika 💘</div><a href="#love" class="btn">Scroll for surprises 👀💞</a></div></header>
+<section id="love"><div class="card"><h2>Why I Love You</h2><div class="grid"><div class="reason">Your smile fixes my mood instantly 🥹</div><div class="reason">You’re my safe place 🤍</div><div class="reason">Even boring days feel special ✨</div><div class="reason">Your laugh is my favorite 😭💖</div><div class="reason">You believe in me when I doubt myself</div><div class="reason">You’re cute without trying (unfair)</div></div></div>
+<div class="card"><h2>Countdown</h2><div class="countdown" id="countdown"></div></div>
+<div class="card minigame"><h2>Clicker Game 🖱️</h2><p>Click the button as fast as you can!</p><button id="clickerButton">0</button></div>
+<div class="card minigame"><h2>Memory Game 🧠</h2><div id="memoryGame"></div></div>
+<div class="card minigame"><h2>Typing Hearts Fast 💖</h2><p>Type the hearts as fast as you can:</p><input type="text" id="typingGame" placeholder="Type: 💖💖💘..."><p id="typingScore">Score: 0</p></div>
+<div class="card minigame"><h2>Guess the Heart 💞</h2><p>Guess which heart I picked (💖, 💘, 💗, 💞)</p><input type="text" id="guessGame" placeholder="Type your guess"><button onclick="checkGuess()">Submit</button><p id="guessResult"></p></div>
+<div class="card" style="text-align:center;"><h2>Proposal 💍</h2><button class="btn" onclick="confess()">Will you marry me 💍</button><p id="confession" style="margin-top:20px; font-size:1.3rem;"></p></div></section>
+<footer>Made with too much love 💕</footer>
+<iframe src="https://www.youtube.com/embed/hT_nvWreIhg?autoplay=1&loop=1&playlist=hT_nvWreIhg" allow="autoplay" style="display:none"></iframe>
+<script>
+setInterval(()=>{const h=document.createElement('div');h.className='heart';h.textContent='💖';h.style.left=Math.random()*100+'vw';h.style.fontSize=(Math.random()*20+15)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),6000);},300);
+const startDate=new Date('2024-02-14T00:00:00');const countdownEl=document.getElementById('countdown');function updateCountdown(){const now=new Date();let diff=now-startDate;const days=Math.floor(diff/(1000*60*60*24));diff%=1000*60*60*24;const hours=Math.floor(diff/(1000*60*60));diff%=1000*60*60;const minutes=Math.floor(diff/(1000*60));const seconds=Math.floor((diff%(1000*60))/1000);countdownEl.innerHTML=`<div class='time'><span>${days}</span>Days</div><div class='time'><span>${hours}</span>Hours</div><div class='time'><span>${minutes}</span>Minutes</div><div class='time'><span>${seconds}</span>Seconds</div>`;}
+setInterval(updateCountdown,1000);updateCountdown();
+function confess(){document.getElementById('confession').textContent='Avantika, I want to spend my entire life with you. Will you marry me? 💍💖';launchConfetti();}
+function launchConfetti(){for(let i=0;i<400;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff0','#f0f','#0ff','#fff','#ff69b4'][Math.floor(Math.random()*5)];document.body.appendChild(c);const fall=Math.random()*5+3;c.animate([{transform:'translateY(0) rotate(0deg)'},{transform:`translateY(100vh) rotate(${Math.random()*360}deg)`}],{duration:fall*1000,iterations:1,easing:'ease-out'});setTimeout(()=>c.remove(),fall*1000);}}
+function unlock(){document.getElementById('lock').style.display='none';}
+let clicks=0;const clickerButton=document.getElementById('clickerButton');clickerButton.addEventListener('click',()=>{clicks++;clickerButton.textContent=clicks;});
+const memoryGame=document.getElementById('memoryGame');const cards=['💖','💘','💗','💞','💖','💘','💗','💞'];let shuffled=[],firstCard=null,secondCard=null;function shuffle(a){return a.sort(()=>Math.random()-0.5);}function initMemory(){shuffled=shuffle(cards);memoryGame.innerHTML='';shuffled.forEach((emoji)=>{const card=document.createElement('div');card.className='memoryCard';card.dataset.value=emoji;card.textContent='❔';card.addEventListener('click',()=>flipCard(card));memoryGame.appendChild(card);});}function flipCard(card){if(card===firstCard||card.textContent!=='❔')return;card.textContent=card.dataset.value;if(!firstCard){firstCard=card;return;}secondCard=card;if(firstCard.dataset.value===secondCard.dataset.value){firstCard=null;secondCard=null;}else{setTimeout(()=>{firstCard.textContent='❔';secondCard.textContent='❔';firstCard=null;secondCard=null;},1000);}}initMemory();
+const typingInput=document.getElementById('typingGame');const typingScore=document.getElementById('typingScore');let typingCounter=0;typingInput.addEventListener('input',()=>{const value=typingInput.value;typingCounter=value.replace(/[^💖💘💗💞]/g,'').length;typingScore.textContent='Score: '+typingCounter;});
+const guessInput=document.getElementById('guessGame');const guessResult=document.getElementById('guessResult');function checkGuess(){const hearts=['💖','💘','💗','💞'];const answer=hearts[Math.floor(Math.random()*hearts.length)];if(guessInput.value.trim()===answer){guessResult.textContent='Correct! 🎉';}else{guessResult.textContent='Oops! It was '+answer;}}
+window.addEventListener('scroll',()=>{document.querySelectorAll('section').forEach(s=>{if(window.scrollY+window.innerHeight> s.offsetTop+100){s.classList.add('visible');}});});
+</script>
+</body>
+</html>
